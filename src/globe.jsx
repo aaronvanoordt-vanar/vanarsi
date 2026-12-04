@@ -33,7 +33,7 @@ function rotateX([x, y, z], a) {
   return [x, y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)];
 }
 
-function Globe() {
+function Globe({ lang = "es" } = {}) {
   const ref = useRefG(null);
   const [rot, setRot] = useStateG(0);
   const [hovered, setHovered] = useStateG(null);
@@ -178,11 +178,11 @@ function Globe() {
               <text
                 textAnchor={m.px > cx ? 'start' : 'end'}
                 fill="#EDF2FF"
-                fontFamily="JetBrains Mono, monospace"
-                fontSize="9"
-                letterSpacing="0.1em"
+                fontFamily="Inter, sans-serif"
+                fontSize="10"
+                fontWeight="500"
                 style={{paintOrder: 'stroke', stroke: 'rgba(5,10,28,0.85)', strokeWidth: 3, strokeLinejoin: 'round'}}
-              >{m.n.toUpperCase()}</text>
+              >{m.n}</text>
             </g>
           </g>
         ))}
@@ -190,11 +190,7 @@ function Globe() {
       <div className="globe-foot">
         <div className="globe-foot-l">
           <span className="globe-foot-n">{VANAR_COUNTRIES.length}</span>
-          <span className="globe-foot-x">países · operaciones activas</span>
-        </div>
-        <div className="globe-foot-r">
-          <span className="globe-dot-live"></span>
-          <span>LIVE · drag to rotate</span>
+          <span className="globe-foot-x">{lang === "en" ? "countries where we operate today" : "países donde operamos hoy"}</span>
         </div>
       </div>
     </div>
