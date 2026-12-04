@@ -131,10 +131,10 @@ button { font-family: inherit; cursor: pointer; border: 0; background: none; col
   /* Suaviza los bordes del recorte sobre fondos navy */
   filter: drop-shadow(0 0 0.5px rgba(237, 242, 255, 0.04));
 }
-.logo-nav    .logo-img { height: 44px; }
-.logo-footer .logo-img { height: 56px; margin-bottom: 14px; }
+.logo-nav    .logo-img { height: 36px; }
+.logo-footer .logo-img { height: 46px; margin-bottom: 14px; }
 @media (max-width: 600px) {
-  .logo-nav .logo-img { height: 38px; }
+  .logo-nav .logo-img { height: 31px; }
 }
 .logo-type {
   font-weight: 500;

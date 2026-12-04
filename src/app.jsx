@@ -4,7 +4,7 @@ const { useState, useEffect } = React;
 function Logo({ variant = "nav" }) {
   return (
     <div className={`logo logo-${variant}`}>
-      <img src="assets/vanar-logo-nav.png?v=1" alt="Vanar" className="logo-img" />
+      <img src="assets/vanar-logo-nav.png?v=2" alt="Vanar" className="logo-img" />
     </div>
   );
 }
@@ -616,7 +616,7 @@ function Footer({ t, lang }) {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 VANAR SOLUCIONES INTEGRALES</span>
+          <span>© 2026 VANAR</span>
           <span>MAKE REVENUE PREDICTABLE.</span>
         </div>
       </div>
