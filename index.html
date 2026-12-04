@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Vanar · Soluciones Integrales Corporativas</title>
+<title>Vanar · Brazo comercial digital B2B</title>
+<meta name="description" content="El brazo comercial digital de las empresas B2B high-ticket de LatAm. Vanar pone el equipo; Predictable AI es la plataforma con la que lo opera. Ganamos cuando vendes." />
 <link rel="icon" type="image/png" sizes="16x16"  href="assets/favicon-16.png?v=3" />
 <link rel="icon" type="image/png" sizes="32x32"  href="assets/favicon-32.png?v=3" />
 <link rel="icon" type="image/png" sizes="48x48"  href="assets/favicon-48.png?v=3" />
@@ -19,6 +20,7 @@
 <link rel="stylesheet" href="src/styles-interactive.css?v=5" />
 <link rel="stylesheet" href="src/styles-globe.css?v=5" />
 <link rel="stylesheet" href="src/styles-how.css?v=1" />
+<link rel="stylesheet" href="src/styles-model.css?v=1" />
 </head>
 <body>
 <div id="root"></div>
@@ -27,11 +29,11 @@
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 
-<script src="src/content.js?v=12"></script>
-<script src="src/content-extra.js?v=10"></script>
-<script type="text/babel" src="src/interactive.jsx?v=14"></script>
+<script src="src/content.js?v=13"></script>
+<script src="src/content-extra.js?v=11"></script>
+<script type="text/babel" src="src/interactive.jsx?v=15"></script>
 <script type="text/babel" src="src/globe.jsx?v=8"></script>
-<script type="text/babel" src="src/app.jsx?v=14"></script>
+<script type="text/babel" src="src/app.jsx?v=15"></script>
 <script type="text/babel">
   const { useState, useEffect } = React;
   function App() {
@@ -64,7 +66,9 @@
         <PainSolution lang={lang} />
         <How t={t} lang={lang} />
         <Diff t={t} lang={lang} />
+        <Model t={t} lang={lang} />
         <ROICalc lang={lang} />
+        <Product t={t} lang={lang} />
         <Proof t={t} lang={lang} />
         <Contact t={t} lang={lang} />
         <Footer t={t} lang={lang} />

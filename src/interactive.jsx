@@ -169,7 +169,7 @@ function PainSolution({ lang }) {
             </div>
             <div className="pain-solution-text">{current.solution}</div>
             <div className="pain-after-viz">
-              <AfterViz idx={idx} metric={current.metric} metric_l={current.metric_l} />
+              <AfterViz idx={idx} metric={current.metric} metric_l={current.metric_l} lang={lang} />
             </div>
             <div className="pain-foot">
               <span className="pain-foot-l">{lang === 'en' ? 'Status' : 'Estado'}</span>
@@ -293,7 +293,7 @@ function ConsultantChaos({ lang }) {
           <rect x="10" y="26" width="80" height="2" fill="#6E7BA0" opacity="0.4"/>
           <rect x="10" y="32" width="90" height="2" fill="#6E7BA0" opacity="0.4"/>
           <rect x="10" y="42" width="100" height="36" fill="#0A1430" opacity="0.7"/>
-          <text x="60" y="64" textAnchor="middle" fill="#6E7BA0" fontSize="6" fontFamily="JetBrains Mono">.PPT</text>
+          <text x="60" y="64" textAnchor="middle" fill="#6E7BA0" fontSize="6" fontFamily="JetBrains Mono">MEET</text>
         </g>
       ))}
       {/* Arrow to trash */}
@@ -310,7 +310,7 @@ function ConsultantChaos({ lang }) {
         <text x="35" y="48" textAnchor="middle" fill="#FF8577" fontSize="20" fontWeight="300" fontFamily="Inter">✕</text>
       </g>
       <text x="200" y="192" textAnchor="middle" fill="#FF8577" fontSize="9" fontFamily="JetBrains Mono" letterSpacing="2">
-        {lang === 'en' ? '● RECOMMENDATION → ARCHIVE' : '● RECOMENDACIÓN → ARCHIVO'}
+        {lang === 'en' ? '● MEETING → NO FOLLOW-UP → NO CLOSE' : '● REUNIÓN → SIN SEGUIMIENTO → SIN CIERRE'}
       </text>
     </svg>
   );
@@ -360,15 +360,15 @@ function CRMChaos({ lang }) {
   );
 }
 
-/* Pain 4 — Silos: 6 disconnected verticals, broken links */
+/* Pain 4 — Inbound: channels and sales disconnected, broken links */
 function SilosChaos({ lang }) {
   const silos = [
-    { x: 35, y: 40, label: 'COM' },
-    { x: 145, y: 35, label: 'FIN' },
-    { x: 255, y: 42, label: 'TEC' },
-    { x: 35, y: 115, label: 'LOG' },
-    { x: 145, y: 120, label: 'SEG' },
-    { x: 255, y: 113, label: 'SAL' },
+    { x: 35, y: 40, label: 'ADS' },
+    { x: 145, y: 35, label: 'SEO' },
+    { x: 255, y: 42, label: 'WEB' },
+    { x: 35, y: 115, label: 'MKT' },
+    { x: 145, y: 120, label: 'SDR' },
+    { x: 255, y: 113, label: 'CRM' },
   ];
   return (
     <svg viewBox="0 0 400 200" className="viz-svg">
@@ -397,25 +397,25 @@ function SilosChaos({ lang }) {
         </g>
       ))}
       <text x="200" y="192" textAnchor="middle" fill="#FF8577" fontSize="9" fontFamily="JetBrains Mono" letterSpacing="2">
-        {lang === 'en' ? '● NO SHARED LANGUAGE · NO FLOW' : '● SIN LENGUAJE COMÚN · SIN FLUJO'}
+        {lang === 'en' ? '● LEADS WITHOUT AN OWNER · NO FOLLOW-UP' : '● LEADS SIN DUEÑO · SIN SEGUIMIENTO'}
       </text>
     </svg>
   );
 }
 
-function AfterViz({ idx, metric, metric_l }) {
+function AfterViz({ idx, metric, metric_l, lang }) {
   // Structured viz: depends on which pain
   const vizzes = [
     // 0: forecast
     <ForecastLine key="f" />,
-    // 1: ramp
-    <RampChart key="r" />,
+    // 1: six stages around one team
+    <VerticalHex key="h" lang={lang} />,
     // 2: pay-for-execution
     <OperationBar key="o" />,
     // 3: clean CRM
     <CRMGrid key="c" />,
-    // 4: verticals
-    <VerticalHex key="h" />,
+    // 4: inbound captured
+    <InboundFlow key="i" lang={lang} />,
   ];
   return (
     <div className="after-viz-wrap">
@@ -484,17 +484,17 @@ function OperationBar() {
   return (
     <svg viewBox="0 0 400 200" className="viz-svg">
       <g transform="translate(40, 30)">
-        <text x="0" y="-8" fill="#6E7BA0" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1">CONSULTORAS · DELIVERABLES</text>
+        <text x="0" y="-8" fill="#6E7BA0" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1">AGENCIA · COBRA POR REUNIÓN</text>
         <rect x="0" y="0" width="320" height="28" rx="3" fill="rgba(255,133,119,0.1)" stroke="rgba(255,133,119,0.3)"/>
         <rect x="0" y="0" width="290" height="28" rx="3" fill="rgba(255,133,119,0.25)"/>
-        <text x="10" y="18" fill="#FF8577" fontSize="11" fontFamily="JetBrains Mono">90% PPTX · 10% ejecutado</text>
+        <text x="10" y="18" fill="#FF8577" fontSize="11" fontFamily="JetBrains Mono">Cobra igual aunque no cierres</text>
       </g>
       <g transform="translate(40, 100)">
-        <text x="0" y="-8" fill="#87B0FF" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1">VANAR · OPERACIÓN</text>
+        <text x="0" y="-8" fill="#87B0FF" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1">VANAR · GANA CUANDO VENDES</text>
         <rect x="0" y="0" width="320" height="28" rx="3" fill="rgba(90,139,255,0.1)" stroke="rgba(90,139,255,0.3)"/>
         <rect x="0" y="0" width="20" height="28" rx="3" fill="rgba(90,139,255,0.4)"/>
         <rect x="20" y="0" width="300" height="28" rx="3" fill="url(#opG)"/>
-        <text x="30" y="18" fill="#EDF2FF" fontSize="11" fontFamily="JetBrains Mono">100% operado · en campo</text>
+        <text x="30" y="18" fill="#EDF2FF" fontSize="11" fontFamily="JetBrains Mono">Fee por módulos + 10% del primer año</text>
       </g>
       <defs>
         <linearGradient id="opG" x1="0" x2="1">
@@ -524,8 +524,10 @@ function CRMGrid() {
   );
 }
 
-function VerticalHex() {
-  const labels = ["Comercial", "Finanzas", "Tech", "Logística", "Seguros", "Salud"];
+function VerticalHex({ lang }) {
+  const labels = lang === 'en'
+    ? ["Find", "Contact", "Convert", "Close", "Retain", "Measure"]
+    : ["Encontrar", "Contactar", "Convertir", "Cerrar", "Retener", "Medir"];
   const cx = 200, cy = 100, r = 70;
   return (
     <svg viewBox="0 0 400 200" className="viz-svg">
@@ -548,44 +550,43 @@ function VerticalHex() {
   );
 }
 
-/* ============ ROI CALCULATOR ============ */
+function InboundFlow({ lang }) {
+  const chans = ['META', 'GOOGLE', 'SEO', 'GEO', 'LINKEDIN'];
+  return (
+    <svg viewBox="0 0 400 200" className="viz-svg">
+      {chans.map((c, i) => {
+        const y = 22 + i * 34;
+        return (
+          <g key={i}>
+            <rect x="20" y={y} width="86" height="24" rx="3" fill="rgba(90,139,255,0.12)" stroke="rgba(90,139,255,0.35)"/>
+            <text x="63" y={y + 16} textAnchor="middle" fill="#87B0FF" fontSize="9" fontFamily="JetBrains Mono">{c}</text>
+            <path d={`M 106 ${y + 12} C 160 ${y + 12}, 170 100, 214 100`} stroke="rgba(90,139,255,0.45)" strokeWidth="1.2" fill="none"/>
+          </g>
+        );
+      })}
+      <rect x="214" y="80" width="64" height="40" rx="4" fill="rgba(90,139,255,0.25)" stroke="#5A8BFF"/>
+      <text x="246" y="104" textAnchor="middle" fill="#EDF2FF" fontSize="10" fontFamily="JetBrains Mono" fontWeight="600">SDR</text>
+      <path d="M 278 100 L 318 100" stroke="#4BD39A" strokeWidth="1.5"/>
+      <rect x="318" y="80" width="64" height="40" rx="4" fill="rgba(75,211,154,0.2)" stroke="#4BD39A"/>
+      <text x="350" y="104" textAnchor="middle" fill="#4BD39A" fontSize="9" fontFamily="JetBrains Mono">{lang === 'en' ? 'MEETING' : 'REUNIÓN'}</text>
+    </svg>
+  );
+}
+
+/* ============ BUSINESS CASE CALCULATOR ============ */
 function ROICalc({ lang }) {
   const copy = window.VANAR_EXTRA[lang].roi;
-  // User inputs
-  const [channels, setChannels] = useState(2);
-  const [employees, setEmployees] = useState(10);
-  const [conv, setConv] = useState(1.5); // %
-  const [meetings, setMeetings] = useState(25); // qualified meetings/month
+  const [ticket, setTicket] = useState(12000);
+  const [meetings, setMeetings] = useState(7);
+  const [close, setClose] = useState(15); // %
 
-  // Vanar target model
-  const V = { channels: 7, employees: 5, conv: 7.5, meetings: 12 }; // 12 high-quality meetings
+  const deals = meetings * 12 * (close / 100);
+  const revenue = deals * ticket;
+  const commission = revenue * 0.10;
+  const keep = revenue - commission;
 
-  const COST_PER_EMP = 4.8; // K/month loaded cost per commercial headcount
-  const DEAL_VALUE = 18; // K avg deal value (mid-market)
-  const CLOSE_RATE_U = 0.18; // base close rate for user's meetings
-  const CLOSE_RATE_V = 0.40; // Vanar close rate (quality over volume)
-
-  // User metrics
-  const userMonthlyCost = employees * COST_PER_EMP; // K
-  const userMonthlyDeals = meetings * CLOSE_RATE_U;
-  const userPipelineM = userMonthlyDeals * DEAL_VALUE / 1000; // in M
-  const userRevenueY = userPipelineM * 12; // M/year
-  const userROI = ((userRevenueY * 1000) / (userMonthlyCost * 12)).toFixed(1);
-
-  // Vanar metrics (always shown for compare)
-  const vanarMonthlyCost = V.employees * COST_PER_EMP;
-  const vanarMonthlyDeals = V.meetings * CLOSE_RATE_V;
-  const vanarPipelineM = vanarMonthlyDeals * DEAL_VALUE / 1000;
-  const vanarRevenueY = vanarPipelineM * 12;
-  const vanarROI = ((vanarRevenueY * 1000) / (vanarMonthlyCost * 12)).toFixed(1);
-
-  const applyVanar = () => {
-    setChannels(V.channels); setEmployees(V.employees);
-    setConv(V.conv); setMeetings(V.meetings);
-  };
-
-  const fmtM = (v) => `$${v.toFixed(2)}M`;
-  const fmtK = (v) => `$${Math.round(v)}K/mo`;
+  const fmtUSD = (v) => 'USD ' + Math.round(v).toLocaleString(lang === 'en' ? 'en-US' : 'es-MX');
+  const perMonth = lang === 'en' ? '/mo' : '/mes';
 
   return (
     <section className="section roi-section" id="roi">
@@ -594,7 +595,7 @@ function ROICalc({ lang }) {
           <div>
             <span className="eyebrow">{copy.eyebrow}</span>
             <h2 style={{marginTop: 24}}>
-              {lang === 'en' ? (<>Adjust your company's <span className="serif">numbers.</span></>) : (<>Ajuste los números <span className="serif">de su empresa.</span></>)}
+              {lang === 'en' ? (<>Run your <span className="serif">numbers.</span></>) : (<>Haz tus <span className="serif">números.</span></>)}
             </h2>
           </div>
           <p>{copy.sub}</p>
@@ -602,99 +603,37 @@ function ROICalc({ lang }) {
 
         <div className="roi-grid-v2">
           <div className="roi-inputs-v2">
-            <div className="roi-preset-row">
-              <button className="roi-preset vanar" onClick={applyVanar}>◆ {copy.vanar_preset} →</button>
-            </div>
-
-            <RoiLever
-              label={copy.channels_l}
-              hint={copy.channels_h}
-              value={channels} min={1} max={7} step={1}
-              format={(v) => `${v} / 7`}
-              onChange={setChannels}
-              target={V.channels}
-              segments={7}
-              direction="more-better"
-              lang={lang}
-            />
-            <RoiLever
-              label={copy.employees_l}
-              hint={copy.employees_h}
-              value={employees} min={2} max={40} step={1}
-              format={(v) => `${v}`}
-              onChange={setEmployees}
-              target={V.employees}
-              direction="less-better"
-              lang={lang}
-            />
-            <RoiLever
-              label={copy.conv_l}
-              hint={copy.conv_h}
-              value={conv} min={0.5} max={10} step={0.1}
-              format={(v) => `${v.toFixed(1)}%`}
-              onChange={setConv}
-              target={V.conv}
-              direction="more-better"
-              lang={lang}
-            />
-            <RoiLever
-              label={copy.meetings_l}
-              hint={copy.meetings_h}
-              value={meetings} min={3} max={60} step={1}
-              format={(v) => `${v}/mo`}
-              onChange={setMeetings}
-              target={V.meetings}
-              direction="quality"
-              lang={lang}
-            />
-
+            <CaseLever label={copy.ticket_l} hint={copy.ticket_h}
+              value={ticket} min={3000} max={150000} step={1000}
+              format={fmtUSD} onChange={setTicket} />
+            <CaseLever label={copy.meetings_l} hint={copy.meetings_h}
+              value={meetings} min={1} max={20} step={1}
+              format={(v) => `${v}${perMonth}`} onChange={setMeetings} />
+            <CaseLever label={copy.close_l} hint={copy.close_h}
+              value={close} min={5} max={50} step={1}
+              format={(v) => `${v}%`} onChange={setClose} />
             <div className="roi-disclaimer">◆ {copy.disclaimer}</div>
           </div>
 
           <div className="roi-output-v2">
-            <div className="roi-compare">
-              <div className="roi-col roi-col-you">
-                <div className="roi-col-head">
-                  <span className="roi-col-tag">{copy.your_preset.toUpperCase()}</span>
-                </div>
-                <div className="roi-col-metric">
-                  <div className="roi-col-v">{fmtM(userPipelineM)}</div>
-                  <div className="roi-col-l">{copy.out_pipeline} · /mo</div>
-                </div>
-                <div className="roi-col-bar"><div className="roi-col-fill you" style={{width: `${Math.min(100, (userPipelineM / vanarPipelineM) * 100)}%`}}></div></div>
-                <div className="roi-col-rows">
-                  <div><span>{copy.out_cost}</span><b>{fmtK(userMonthlyCost)}</b></div>
-                  <div><span>{copy.out_conv}</span><b>{(CLOSE_RATE_U * 100).toFixed(0)}%</b></div>
-                  <div><span>{copy.out_roi}</span><b>{userROI}×</b></div>
-                </div>
+            <div className="roi-col roi-col-vanar">
+              <div className="roi-col-head">
+                <span className="roi-col-tag">{copy.out_title}</span>
               </div>
-
-              <div className="roi-vs">VS</div>
-
-              <div className="roi-col roi-col-vanar">
-                <div className="roi-col-head">
-                  <span className="roi-col-tag">◆ VANAR</span>
-                </div>
-                <div className="roi-col-metric">
-                  <div className="roi-col-v serif">{fmtM(vanarPipelineM)}</div>
-                  <div className="roi-col-l">{copy.out_pipeline} · /mo</div>
-                </div>
-                <div className="roi-col-bar"><div className="roi-col-fill vanar" style={{width: `100%`}}></div></div>
-                <div className="roi-col-rows">
-                  <div><span>{copy.out_cost}</span><b>{fmtK(vanarMonthlyCost)}</b></div>
-                  <div><span>{copy.out_conv}</span><b>{(CLOSE_RATE_V * 100).toFixed(0)}%</b></div>
-                  <div><span>{copy.out_roi}</span><b className="roi-vanar-strong">{vanarROI}×</b></div>
-                </div>
+              <div className="roi-col-metric">
+                <div className="roi-col-v serif">{fmtUSD(revenue)}</div>
+                <div className="roi-col-l">{copy.out_revenue}</div>
               </div>
+              <div className="roi-col-rows">
+                <div><span>{copy.out_deals}</span><b>{deals.toFixed(1)}</b></div>
+                <div><span>{copy.out_commission}</span><b>{fmtUSD(commission)}</b></div>
+                <div><span>{copy.out_keep}</span><b className="roi-vanar-strong">{fmtUSD(keep)}</b></div>
+              </div>
+              <div className="roi-col-l">{copy.out_fee}</div>
             </div>
-
             <div className="roi-delta-row">
-              <div className="roi-delta">
-                <span className="roi-delta-l">Δ {lang === 'en' ? 'Pipeline upside' : 'Upside de pipeline'}</span>
-                <span className="roi-delta-v serif">+{fmtM(Math.max(0, vanarPipelineM - userPipelineM))}/mo</span>
-              </div>
               <a href="#contact" className="btn btn-primary roi-cta">
-                {lang === 'en' ? 'Validate with a diagnostic' : 'Validar con un diagnóstico'}
+                {copy.cta}
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </a>
             </div>
@@ -705,25 +644,17 @@ function ROICalc({ lang }) {
   );
 }
 
-function RoiLever({ label, hint, value, min, max, step, format, onChange, target, direction, segments, lang }) {
+function CaseLever({ label, hint, value, min, max, step, format, onChange }) {
   const pct = ((value - min) / (max - min)) * 100;
-  const tgtPct = ((target - min) / (max - min)) * 100;
-  // Quality for "less-better": lower is better; for "more-better" higher is better
-  const atTarget = direction === 'less-better'
-    ? value <= target
-    : direction === 'quality'
-      ? (value >= 7 && value <= 15)
-      : value >= target;
   return (
-    <div className={`roi-lever${atTarget ? ' at-target' : ''}`}>
+    <div className="roi-lever">
       <div className="roi-lever-head">
         <span className="roi-lever-label">{label}</span>
         <span className="roi-lever-value serif">{format(value)}</span>
       </div>
       <div className="roi-lever-track">
         <div className="roi-lever-fill" style={{width: `${pct}%`}}></div>
-        <div className="roi-lever-target" style={{left: `${tgtPct}%`}} title="Vanar target"></div>
-        <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))}/>
+        <input type="range" min={min} max={max} step={step} value={value} aria-label={label} onChange={(e) => onChange(parseFloat(e.target.value))}/>
       </div>
       <div className="roi-lever-hint">{hint}</div>
     </div>
