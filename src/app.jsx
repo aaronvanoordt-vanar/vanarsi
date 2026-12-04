@@ -4,7 +4,7 @@ const { useState, useEffect } = React;
 function Logo({ variant = "nav" }) {
   return (
     <div className={`logo logo-${variant}`}>
-      <img src="assets/vanar-logo-nav.png?v=1" alt="Vanar — Soluciones Integrales" className="logo-img" />
+      <img src="assets/vanar-logo-nav.png?v=1" alt="Vanar" className="logo-img" />
     </div>
   );
 }
@@ -26,7 +26,8 @@ function Nav({ t, lang, setLang }) {
         <div className="nav-links">
           <a href="#pillars">{t.nav.services}</a>
           <a href="#how">{t.nav.what}</a>
-          <a href="https://predictableai.vanarsi.com" target="_blank" rel="noopener">{t.nav.product}</a>
+          <a href="#model">{t.nav.model}</a>
+          <a href="#product">{t.nav.product}</a>
           <a href="#proof">{t.nav.proof}</a>
           <a href="#contact">{t.nav.contact}</a>
         </div>
@@ -50,7 +51,6 @@ function ArrowIcon({ size = 14 }) {
 }
 
 function Hero({ t, lang }) {
-  const pillarsShort = t.pillars.items.map((p, i) => ({ code: p.code, name: p.t, w: [95, 72, 80, 65, 58, 70][i] + '%' }));
   return (
     <section className="hero">
       <div className="grid-bg"></div>
@@ -69,7 +69,7 @@ function Hero({ t, lang }) {
         <p className="hero-sub">{t.hero.sub}</p>
         <div className="hero-actions">
           <a href="#contact" className="btn btn-primary">{t.hero.cta_primary} <ArrowIcon /></a>
-          <a href="https://predictableai.vanarsi.com" target="_blank" rel="noopener" className="btn btn-ghost">{t.hero.cta_secondary}</a>
+          <a href="#product" className="btn btn-ghost">{t.hero.cta_secondary}</a>
         </div>
         <div className="hero-meta">
           <span>{t.hero.meta_a}</span>
@@ -100,7 +100,7 @@ function SectionHead({ eyebrow, title, sub, titleRender }) {
 
 function PillarIcon({ idx }) {
   const icons = [
-    // P.01 Commercial — ascending bars with arrow
+    // 01 Encontrar — signals rising
     <svg key="0" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <rect x="6" y="30" width="6" height="12"/>
       <rect x="16" y="24" width="6" height="18"/>
@@ -109,47 +109,42 @@ function PillarIcon({ idx }) {
       <path d="M4 14 L16 10 L28 6 L40 2" strokeDasharray="2 3"/>
       <circle cx="40" cy="2" r="2" fill="currentColor" stroke="none"/>
     </svg>,
-    // P.02 Finance — stacked coins
+    // 02 Contactar — channels converging on a lead
     <svg key="1" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <ellipse cx="24" cy="10" rx="14" ry="4"/>
-      <path d="M10 10 V18 C10 20 16 22 24 22 C32 22 38 20 38 18 V10"/>
-      <path d="M10 18 V28 C10 30 16 32 24 32 C32 32 38 30 38 28 V18"/>
-      <path d="M10 28 V38 C10 40 16 42 24 42 C32 42 38 40 38 38 V28"/>
-      <line x1="20" y1="10" x2="20" y2="42" strokeWidth="0.8" opacity="0.4"/>
-      <line x1="28" y1="10" x2="28" y2="42" strokeWidth="0.8" opacity="0.4"/>
+      <rect x="4" y="6" width="12" height="9" rx="1"/>
+      <path d="M4 7 L10 11 L16 7"/>
+      <circle cx="10" cy="24" r="5"/>
+      <rect x="4" y="33" width="12" height="9" rx="1"/>
+      <path d="M16 10 L32 22 M15 24 H32 M16 38 L32 26"/>
+      <circle cx="38" cy="24" r="6"/>
+      <circle cx="38" cy="24" r="2" fill="currentColor" stroke="none"/>
     </svg>,
-    // P.03 Technology — nodes + connections
+    // 03 Convertir — funnel
     <svg key="2" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="10" cy="10" r="4"/>
-      <circle cx="38" cy="10" r="4"/>
-      <circle cx="24" cy="24" r="5"/>
-      <circle cx="10" cy="38" r="4"/>
-      <circle cx="38" cy="38" r="4"/>
-      <line x1="13" y1="12" x2="21" y2="21"/>
-      <line x1="35" y1="12" x2="27" y2="21"/>
-      <line x1="13" y1="36" x2="21" y2="27"/>
-      <line x1="35" y1="36" x2="27" y2="27"/>
-      <circle cx="24" cy="24" r="1.5" fill="currentColor" stroke="none"/>
+      <path d="M6 8 H42 L30 24 V38 L18 42 V24 Z"/>
+      <line x1="12" y1="14" x2="36" y2="14" opacity="0.4"/>
+      <circle cx="24" cy="30" r="1.8" fill="currentColor" stroke="none"/>
     </svg>,
-    // P.04 Logistics — route with pin
+    // 04 Cerrar — signed contract
     <svg key="3" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M6 38 Q 14 20, 22 28 T 42 14" strokeDasharray="2 3"/>
-      <rect x="4" y="34" width="8" height="8"/>
-      <path d="M42 10 C 46 10, 46 16, 42 20 C 38 16, 38 10, 42 10 Z" fill="currentColor" stroke="none" opacity="0.9"/>
-      <circle cx="42" cy="14" r="2" fill="#0A1430" stroke="none"/>
-      <circle cx="22" cy="28" r="2" fill="currentColor" stroke="none"/>
+      <rect x="10" y="4" width="28" height="40" rx="1"/>
+      <line x1="16" y1="12" x2="32" y2="12"/>
+      <line x1="16" y1="18" x2="32" y2="18" opacity="0.5"/>
+      <line x1="16" y1="24" x2="28" y2="24" opacity="0.5"/>
+      <path d="M16 36 C 19 30, 21 40, 24 34 S 29 36, 32 33" strokeWidth="1.8"/>
     </svg>,
-    // P.05 Insurance — shield
+    // 05 Retener y expandir — renewal loop
     <svg key="4" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M24 4 L40 10 V24 C40 33 33 40 24 44 C15 40 8 33 8 24 V10 Z"/>
-      <path d="M16 24 L22 30 L34 18" strokeWidth="1.8"/>
+      <path d="M38 18 A 15 15 0 1 0 39 28"/>
+      <path d="M38 8 V18 H28"/>
+      <path d="M18 26 L22 30 L30 21" strokeWidth="1.8"/>
     </svg>,
-    // P.06 Health — pulse with cross
+    // 06 Medir — dashboard
     <svg key="5" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 24 H12 L16 14 L22 34 L28 20 L32 28 L36 24 H44"/>
-      <rect x="30" y="4" width="14" height="14" rx="1" opacity="0.2" fill="currentColor" stroke="none"/>
-      <line x1="37" y1="7" x2="37" y2="15"/>
-      <line x1="33" y1="11" x2="41" y2="11"/>
+      <rect x="4" y="6" width="40" height="34" rx="2"/>
+      <line x1="4" y1="14" x2="44" y2="14" opacity="0.4"/>
+      <path d="M10 32 L18 26 L24 29 L36 19"/>
+      <circle cx="36" cy="19" r="2" fill="currentColor" stroke="none"/>
     </svg>,
   ];
   return <span className="pillar-icon">{icons[idx] || icons[0]}</span>;
@@ -164,9 +159,9 @@ function Pillars({ t, lang }) {
           titleRender={() => (
             <span>
               {lang === 'en' ? (
-                <>Six verticals. One principle: <span className="serif">install and operate.</span></>
+                <>Six stages. <span className="serif">One commercial engine.</span></>
               ) : (
-                <>Seis verticales. Un mismo principio: <span className="serif">instalar y operar.</span></>
+                <>Seis etapas. <span className="serif">Un mismo motor comercial.</span></>
               )}
             </span>
           )}
@@ -184,7 +179,6 @@ function Pillars({ t, lang }) {
               <p className="pillar-d">{p.d}</p>
               <div className="pillar-foot">
                 <span>→</span>
-                {p.featured && <span className="pillar-badge">{lang === 'en' ? 'OUR SPECIALTY' : 'NUESTRO FUERTE'}</span>}
               </div>
             </div>
           ))}
@@ -245,9 +239,9 @@ function Problem({ t, lang }) {
           marginBottom: 56,
         }}>
           {lang === 'en' ? (
-            <>Leadership on intuition. Operation in silos. <span className="serif">Unpredictable</span> results.</>
+            <>Sales that depend on people, <span className="serif">not on a system.</span></>
           ) : (
-            <>Dirección con intuición. Operación en silos. Resultados <span className="serif">impredecibles.</span></>
+            <>Ventas que dependen de personas, <span className="serif">no de un sistema.</span></>
           )}
         </h2>
         <div className="problem-grid">
@@ -302,9 +296,9 @@ function How({ t, lang }) {
           titleRender={() => (
             <span>
               {lang === 'en' ? (
-                <>Three integrated layers. Six verticals. <span className="serif">One single system.</span></>
+                <>Three phases. Six stages. <span className="serif">One commercial engine.</span></>
               ) : (
-                <>Tres capas integradas. Seis verticales. <span className="serif">Un solo sistema.</span></>
+                <>Tres fases. Seis etapas. <span className="serif">Un solo motor comercial.</span></>
               )}
             </span>
           )}
@@ -340,16 +334,16 @@ function How({ t, lang }) {
           {/* Foot band: outcome chips */}
           <div className="how-outcome">
             <div className="how-outcome-cell">
-              <span className="how-outcome-l">{lang === 'en' ? 'Duration' : 'Duración'}</span>
-              <span className="how-outcome-v serif">30 – 90d</span>
+              <span className="how-outcome-l">{lang === 'en' ? 'Minimum term' : 'Permanencia mínima'}</span>
+              <span className="how-outcome-v serif">{lang === 'en' ? '3 months' : '3 meses'}</span>
             </div>
             <div className="how-outcome-cell">
               <span className="how-outcome-l">{lang === 'en' ? 'Deliverable' : 'Entregable'}</span>
-              <span className="how-outcome-v">{lang === 'en' ? 'A running system' : 'Un sistema corriendo'}</span>
+              <span className="how-outcome-v">{lang === 'en' ? 'Originated revenue, measured' : 'Revenue originado, medido'}</span>
             </div>
             <div className="how-outcome-cell">
               <span className="how-outcome-l">{lang === 'en' ? 'Billing model' : 'Modelo de cobro'}</span>
-              <span className="how-outcome-v">{lang === 'en' ? 'Pay for operation, not reports' : 'Pago por operación, no reportes'}</span>
+              <span className="how-outcome-v">{lang === 'en' ? 'Fee by module + 10% of year one' : 'Fee por módulos + 10% del primer año'}</span>
             </div>
           </div>
         </div>
@@ -367,9 +361,9 @@ function Diff({ t, lang }) {
           titleRender={() => (
             <span>
               {lang === 'en' ? (
-                <>What others do. <span className="serif">What we install.</span></>
+                <>What others sell. <span className="serif">What we run.</span></>
               ) : (
-                <>Lo que otros hacen. <span className="serif">Lo que nosotros instalamos.</span></>
+                <>Lo que otros venden. <span className="serif">Lo que nosotros operamos.</span></>
               )}
             </span>
           )}
@@ -407,9 +401,9 @@ function Product({ t, lang }) {
             <span className="eyebrow">{t.product.eyebrow}</span>
             <h2 style={{marginTop: 24}}>
               {lang === 'en' ? (
-                <>Our <span className="serif">technology</span> layer<br/>for the commercial vertical.</>
+                <>The <span className="serif">platform</span> we run your sales function on.</>
               ) : (
-                <>Nuestra capa <span className="serif">tecnológica</span><br/>para la vertical comercial.</>
+                <>La <span className="serif">plataforma</span> con la que operamos tu área comercial.</>
               )}
             </h2>
             <div className="product-tagline">"{t.product.tagline}"</div>
@@ -419,7 +413,7 @@ function Product({ t, lang }) {
 
         <div className="relationship">
           <div className="rel-card">
-            <div className="rel-label">{lang === 'en' ? 'Parent company' : 'Compañía madre'}</div>
+            <div className="rel-label">{lang === 'en' ? 'The team' : 'El equipo'}</div>
             <div className="rel-name">{t.product.relationship_a}</div>
             <div className="rel-desc">{t.product.relationship_a_d}</div>
           </div>
@@ -429,18 +423,16 @@ function Product({ t, lang }) {
             </svg>
           </div>
           <div className="rel-card b">
-            <div className="rel-label">{lang === 'en' ? 'Tech startup' : 'Startup tecnológica'}</div>
+            <div className="rel-label">{lang === 'en' ? 'The platform' : 'La plataforma'}</div>
             <div className="rel-name">{t.product.relationship_b}</div>
             <div className="rel-desc">{t.product.relationship_b_d}</div>
           </div>
         </div>
 
-        <RevenueOS lang={lang} />
-
         <div className="modules-block">
           <div className="modules-header">
-            <span>{lang === 'en' ? 'Platform modules' : 'Módulos de plataforma'}</span>
-            <span>7 / 7 {lang === 'en' ? 'operable' : 'operables'}</span>
+            <span>{lang === 'en' ? 'What the platform does' : 'Qué hace la plataforma'}</span>
+            <span></span>
           </div>
           <div className="modules-grid">
             {t.product.modules.map((m, i) => (
@@ -454,8 +446,8 @@ function Product({ t, lang }) {
 
         <div className="product-cta">
           <div className="product-cta-left">
-            <div className="rel-label">{lang === 'en' ? 'Try the product' : 'Conoce el producto'}</div>
-            <h4>{lang === 'en' ? 'Start with Predictable.ai — the operating system built from Vanar\'s field methodology.' : 'Empieza con Predictable.ai — el operating system construido desde la metodología de campo de Vanar.'}</h4>
+            <div className="rel-label">{lang === 'en' ? 'See the platform' : 'Conoce la plataforma'}</div>
+            <h4>{lang === 'en' ? 'Predictable AI is built on the field methodology Vanar uses with every client.' : 'Predictable AI está construida sobre la metodología de campo que Vanar usa con cada cliente.'}</h4>
           </div>
           <a href="https://predictableai.vanarsi.com" target="_blank" rel="noopener" className="btn btn-primary-inverse">
             {t.product.cta} <ArrowIcon />
@@ -549,12 +541,12 @@ function Proof({ t, lang }) {
         </div>
         <div className="pullquote">
           "{lang === 'en' ? (
-            <>We don't promise corporate effort. <span className="hl">We build corporate capacity.</span></>
+            <>We don't sell effort. <span className="hl">We win when you sell.</span></>
           ) : (
-            <>No promete esfuerzo corporativo. <span className="hl">Construye capacidad corporativa.</span></>
+            <>No vendemos esfuerzo. <span className="hl">Ganamos cuando tú vendes.</span></>
           )}"
         </div>
-        <div className="pullquote-by">{t.proof.quote_by}</div>
+        <div className="pullquote-by">— {t.proof.quote_by}</div>
       </div>
     </section>
   );
@@ -567,14 +559,14 @@ function Contact({ t, lang }) {
         <span className="eyebrow">{t.contact.eyebrow}</span>
         <h2 className="contact-h">
           {lang === 'en' ? (
-            <>See how Vanar can <span className="serif">operate</span> your company's critical areas.</>
+            <>Let's see how much revenue your commercial arm can <span className="serif">originate.</span></>
           ) : (
-            <>Conozca cómo Vanar puede <span className="serif">operar</span> las áreas críticas de su empresa.</>
+            <>Veamos cuánto revenue puede <span className="serif">originar</span> tu brazo comercial.</>
           )}
         </h2>
         <p className="contact-sub">{t.contact.sub}</p>
         <div className="contact-actions">
-          <a href="#" className="btn btn-primary">{t.contact.cta} <ArrowIcon /></a>
+          <a href={`mailto:${t.contact.email}?subject=${encodeURIComponent(t.contact.cta)}`} className="btn btn-primary">{t.contact.cta} <ArrowIcon /></a>
           <a href={`mailto:${t.contact.email}`} className="btn btn-ghost">{t.contact.alt} → {t.contact.email}</a>
         </div>
       </div>
@@ -596,6 +588,7 @@ function Footer({ t, lang }) {
             <ul>
               <li><a href="#pillars">{t.nav.services}</a></li>
               <li><a href="#how">{t.nav.what}</a></li>
+              <li><a href="#model">{t.nav.model}</a></li>
               <li><a href="#proof">{t.nav.proof}</a></li>
               <li><a href="#contact">{t.nav.contact}</a></li>
             </ul>
@@ -603,8 +596,7 @@ function Footer({ t, lang }) {
           <div className="footer-col">
             <h5>{t.footer.cols.product}</h5>
             <ul>
-              <li><a href="https://predictableai.vanarsi.com" target="_blank" rel="noopener">Predictable.ai ↗</a></li>
-              <li><a href="https://predictableai.vanarsi.com" target="_blank" rel="noopener">{lang === 'en' ? 'Modules' : 'Módulos'}</a></li>
+              <li><a href="https://predictableai.vanarsi.com" target="_blank" rel="noopener">Predictable AI ↗</a></li>
             </ul>
           </div>
           <div className="footer-col">
@@ -632,4 +624,57 @@ function Footer({ t, lang }) {
   );
 }
 
-Object.assign(window, { Logo, Nav, Hero, SectionHead, Pillars, Stats, Problem, How, Diff, Product, Proof, Contact, Footer, ArrowIcon });
+function Model({ t, lang }) {
+  const m = t.model;
+  return (
+    <section className="section model-section" id="model">
+      <div className="container">
+        <SectionHead
+          eyebrow={m.eyebrow}
+          titleRender={() => (
+            <span>
+              {lang === 'en' ? (
+                <>A tailored partnership, <span className="serif">not a package.</span></>
+              ) : (
+                <>Una alianza a la medida, <span className="serif">no un paquete.</span></>
+              )}
+            </span>
+          )}
+          sub={m.sub}
+        />
+        <div className="model-modules">
+          {m.modules.map((mod, i) => (
+            <div className={`model-module${i === 0 ? ' core' : ''}`} key={i}>
+              <span className="model-module-tag">{mod.tag}</span>
+              <h3 className="model-module-t">{mod.t}</h3>
+              <p className="model-module-d">{mod.d}</p>
+            </div>
+          ))}
+        </div>
+        <div className="model-pay">
+          <h3 className="model-h">{m.pay_title}</h3>
+          <div className="model-pay-row">
+            {m.pay.map((x, i) => (
+              <div className="model-pay-cell" key={i}>
+                <span className="model-pay-l">{x.l}</span>
+                <span className="model-pay-v">{x.v}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="model-lists">
+          <div className="model-list">
+            <h3 className="model-h">{m.deal_title}</h3>
+            <ul>{m.deal.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          </div>
+          <div className="model-list">
+            <h3 className="model-h">{m.terms_title}</h3>
+            <ul>{m.terms.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, { Logo, Nav, Hero, SectionHead, Pillars, Stats, Problem, How, Diff, Model, Product, Proof, Contact, Footer, ArrowIcon });

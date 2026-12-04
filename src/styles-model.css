@@ -1,0 +1,49 @@
+/* ============ MODEL — alianza a la medida ============ */
+.model-section { border-top: 1px solid var(--line); }
+.model-modules {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+}
+.model-module {
+  padding: 32px 28px;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.model-module.core { background: linear-gradient(180deg, rgba(90,139,255,0.10), rgba(90,139,255,0.02)); }
+.model-module-tag { font-size: 13px; color: var(--accent-2); line-height: 1.4; }
+.model-module-t { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.model-module-d { font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; }
+
+.model-h { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 20px; }
+.model-pay { margin-top: 64px; }
+.model-pay-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  border: 1px solid var(--line-2); border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--bg-elev);
+}
+.model-pay-cell { padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; border-right: 1px solid var(--line); }
+.model-pay-cell:last-child { border-right: 0; }
+.model-pay-l { font-size: 13px; color: var(--ink-mute); }
+.model-pay-v { font-size: 18px; line-height: 1.35; color: var(--ink); }
+
+.model-lists { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.model-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.model-list li {
+  position: relative; padding-left: 26px;
+  font-size: 15px; line-height: 1.55; color: var(--ink-soft);
+}
+.model-list li::before {
+  content: ""; position: absolute; left: 0; top: 10px;
+  width: 12px; height: 1px; background: var(--accent);
+}
+
+@media (max-width: 1000px) { .model-modules { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) {
+  .model-modules, .model-pay-row, .model-lists { grid-template-columns: 1fr; }
+  .model-pay-cell { border-right: 0; border-bottom: 1px solid var(--line); }
+  .model-pay-cell:last-child { border-bottom: 0; }
+  .model-lists { gap: 40px; }
+}
+
+/* Business case: keep currency amounts on one line */
+.roi-lever-value, .roi-col-rows b { white-space: nowrap; }
