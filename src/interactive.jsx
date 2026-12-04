@@ -75,125 +75,101 @@ function ClientMarquee({ t, lang }) {
           ))}
         </div>
       </div>
-      <div className="marquee marquee-reverse">
-        <div className="marquee-track">
-          {[...clients].reverse().concat([...clients].reverse()).map((c, i) => (
-            <div className="client-logo alt" key={i} title={c.n}>
-              <div className="client-name mono-sm">◆ {c.n}</div>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
 
-/* ============ PAIN → SOLUTION SLIDER ============ */
+/* ============ PAIN → SOLUTION (before / after) ============ */
+// Each pain opens showing the full "before"; once in view it sweeps to the
+// full "after". The segmented control shows either state; dragging compares.
 function PainSolution({ lang }) {
   const copy = window.VANAR_EXTRA[lang].pain;
   const [idx, setIdx] = useState(0);
-  const [pct, setPct] = useState(50);
-  const [hasInteracted, setHasInteracted] = useState(false);
+  const [pct, setPct] = useState(100);          // 100 = only "before", 0 = only "after"
+  const [dragging, setDragging] = useState(false);
+  const [auto, setAuto] = useState(true);
+  const [inView, setInView] = useState(false);
+  const stageRef = useRef(null);
   const current = copy.items[idx];
+  const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Auto-demo: subtle bounce around 50 to hint at drag
   useEffect(() => {
-    if (hasInteracted) return;
-    let raf, start = null;
-    const loop = (t) => {
-      if (!start) start = t;
-      const elapsed = t - start;
-      if (elapsed > 3200) { setPct(50); return; }
-      // Subtle ±3.5% oscillation — enough to notice, not disorienting
-      const p = elapsed / 800;
-      const wave = Math.sin(p * Math.PI * 2) * 3.5;
-      setPct(50 + wave);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [hasInteracted]);
+    const el = stageRef.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.45 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-  const onSlide = (v) => { setPct(v); setHasInteracted(true); };
-  const onTab = (i) => { setIdx(i); setHasInteracted(true); };
+  useEffect(() => {
+    if (!inView || !auto) return;
+    setPct(100);
+    const id = setTimeout(() => setPct(0), reduce ? 2600 : 1700);
+    return () => clearTimeout(id);
+  }, [idx, inView, auto]);
+
+  const onTab = (i) => { setIdx(i); setAuto(true); };
+  const show = (side) => { setAuto(false); setPct(side === 'before' ? 100 : 0); };
+  const onSlide = (v) => { setAuto(false); setDragging(true); setPct(v); };
+  const showingBefore = pct >= 50;
+  const atEdge = pct <= 0 || pct >= 100;
 
   return (
     <section className="section pain-section" id="pain">
       <div className="container">
         <div className="section-head">
           <div>
-            <span className="eyebrow">{copy.eyebrow}</span>
-            <h2 style={{marginTop: 24}}>
+            <h2>
               {lang === 'en' ? (<>Five pains we hear <span className="serif">every week.</span></>) : (<>Cinco dolores que escuchamos <span className="serif">cada semana.</span></>)}
             </h2>
           </div>
           <p>{copy.sub}</p>
         </div>
 
-        <div className="pain-tabs-row">
-          <div className="pain-tabs-label">
-            <span className="pain-tabs-label-n">01</span>
-            <span className="pain-tabs-label-t">{lang === 'en' ? 'Pick a pain →' : 'Elige un dolor →'}</span>
-          </div>
-          <div className="pain-tabs-v2">
-            {copy.items.map((it, i) => (
-              <button key={i} className={`pain-chip${i === idx ? ' active' : ''}`} onClick={() => onTab(i)}>
-                <span className="pain-chip-n">0{i+1}</span>
-                <span className="pain-chip-t">{it.pain.length > 38 ? it.pain.substring(0, 36) + '…' : it.pain}</span>
-                <span className="pain-chip-arrow">→</span>
-              </button>
-            ))}
-          </div>
+        <div className="pain-tabs-v2 pain-tabs-v3" role="tablist">
+          {copy.items.map((it, i) => (
+            <button key={i} role="tab" aria-selected={i === idx} className={`pain-chip${i === idx ? ' active' : ''}`} onClick={() => onTab(i)}>
+              <span className="pain-chip-t">{it.pain}</span>
+            </button>
+          ))}
         </div>
 
-        <div className="pain-stage">
-          <div className="pain-panel before" style={{clipPath: `inset(0 ${100 - pct}% 0 0)`}}>
-            <div className="pain-panel-head">
-              <span className="pain-label before-l">{lang === 'en' ? '← BEFORE — today' : '← ANTES — hoy'}</span>
-              <span className="pain-label-num">SYM.0{idx+1}</span>
-            </div>
+        <div className="pain-toggle" role="group" aria-label={lang === 'en' ? 'Before or after' : 'Antes o después'}>
+          <button type="button" className={showingBefore ? 'on before' : ''} aria-pressed={showingBefore} onClick={() => show('before')}>
+            {lang === 'en' ? 'Today' : 'Hoy'}
+          </button>
+          <button type="button" className={!showingBefore ? 'on after' : ''} aria-pressed={!showingBefore} onClick={() => show('after')}>
+            {lang === 'en' ? 'With Vanar' : 'Con Vanar'}
+          </button>
+        </div>
+
+        <div className={`pain-stage${dragging ? '' : ' easing'}`} ref={stageRef}>
+          <div className="pain-panel before" style={{clipPath: `inset(0 ${100 - pct}% 0 0)`}} aria-hidden={!showingBefore}>
             <div className="pain-quote">"{current.pain}"</div>
             <div className="pain-before-viz">
               <BeforeViz idx={idx} lang={lang} />
             </div>
-            <div className="pain-foot">
-              <span className="pain-foot-l">{lang === 'en' ? 'Status' : 'Estado'}</span>
-              <span className="pain-foot-v pain-foot-risk">● {lang === 'en' ? 'Unmeasured · Reactive' : 'Sin medir · Reactivo'}</span>
-            </div>
           </div>
 
-          <div className="pain-panel after" style={{clipPath: `inset(0 0 0 ${pct}%)`}}>
-            <div className="pain-panel-head">
-              <span className="pain-label after-l">{lang === 'en' ? 'AFTER — with Vanar →' : 'DESPUÉS — con Vanar →'}</span>
-              <span className="pain-label-num">VA.0{idx+1}</span>
-            </div>
+          <div className="pain-panel after" style={{clipPath: `inset(0 0 0 ${pct}%)`}} aria-hidden={showingBefore}>
             <div className="pain-solution-text">{current.solution}</div>
             <div className="pain-after-viz">
               <AfterViz idx={idx} metric={current.metric} metric_l={current.metric_l} lang={lang} />
             </div>
-            <div className="pain-foot">
-              <span className="pain-foot-l">{lang === 'en' ? 'Status' : 'Estado'}</span>
-              <span className="pain-foot-v pain-foot-ok">● {lang === 'en' ? 'Operating · Measured' : 'Operando · Medido'}</span>
-            </div>
           </div>
 
-          <div className={`pain-divider${hasInteracted ? '' : ' hinting'}`} style={{left: `${pct}%`}}>
+          <div className={`pain-divider${atEdge ? ' edge' : ''}`} style={{left: `${pct}%`}}>
             <div className="pain-divider-track"></div>
             <div className="pain-divider-handle">
               <span className="handle-arr handle-arr-l">←</span>
               <span className="handle-arr handle-arr-r">→</span>
             </div>
-            {!hasInteracted && (
-              <div className="pain-divider-tip">
-                {lang === 'en' ? 'DRAG ME →' : '← ARRÁSTRAME →'}
-              </div>
-            )}
           </div>
 
           <input
-            type="range" min="0" max="100" value={pct}
-            onChange={(e) => onSlide(parseInt(e.target.value))}
-            className="pain-range" aria-label="Before/After slider"
+            type="range" min="0" max="100" value={100 - pct}
+            onChange={(e) => onSlide(100 - parseInt(e.target.value))}
+            onPointerUp={() => setDragging(false)} onKeyUp={() => setDragging(false)}
+            className="pain-range" aria-label={lang === 'en' ? 'Compare before and after' : 'Comparar antes y después'}
           />
         </div>
       </div>
@@ -582,8 +558,6 @@ function ROICalc({ lang }) {
 
   const deals = meetings * 12 * (close / 100);
   const revenue = deals * ticket;
-  const commission = revenue * 0.10;
-  const keep = revenue - commission;
 
   const fmtUSD = (v) => 'USD ' + Math.round(v).toLocaleString(lang === 'en' ? 'en-US' : 'es-MX');
   const perMonth = lang === 'en' ? '/mo' : '/mes';
@@ -593,8 +567,7 @@ function ROICalc({ lang }) {
       <div className="container">
         <div className="section-head">
           <div>
-            <span className="eyebrow">{copy.eyebrow}</span>
-            <h2 style={{marginTop: 24}}>
+            <h2>
               {lang === 'en' ? (<>Run your <span className="serif">numbers.</span></>) : (<>Haz tus <span className="serif">números.</span></>)}
             </h2>
           </div>
@@ -612,7 +585,7 @@ function ROICalc({ lang }) {
             <CaseLever label={copy.close_l} hint={copy.close_h}
               value={close} min={5} max={50} step={1}
               format={(v) => `${v}%`} onChange={setClose} />
-            <div className="roi-disclaimer">◆ {copy.disclaimer}</div>
+            <div className="roi-disclaimer">{copy.disclaimer}</div>
           </div>
 
           <div className="roi-output-v2">
@@ -626,16 +599,11 @@ function ROICalc({ lang }) {
               </div>
               <div className="roi-col-rows">
                 <div><span>{copy.out_deals}</span><b>{deals.toFixed(1)}</b></div>
-                <div><span>{copy.out_commission}</span><b>{fmtUSD(commission)}</b></div>
-                <div><span>{copy.out_keep}</span><b className="roi-vanar-strong">{fmtUSD(keep)}</b></div>
+                <div><span>{copy.out_meetings}</span><b>{meetings * 12}</b></div>
               </div>
-              <div className="roi-col-l">{copy.out_fee}</div>
             </div>
             <div className="roi-delta-row">
-              <a href="#contact" className="btn btn-primary roi-cta">
-                {copy.cta}
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              </a>
+              <CalendlyButton className="btn btn-primary roi-cta">{copy.cta}</CalendlyButton>
             </div>
           </div>
         </div>
